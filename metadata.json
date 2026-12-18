@@ -1,0 +1,6 @@
+{
+  "name": "CSEWhy Plan B — Public Policy Fellowship & Careers",
+  "description": "Official CSEWhy Plan B platform for the Public Policy Fellowship, career pathways, hiring partners, and curated opportunities for UPSC aspirants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
