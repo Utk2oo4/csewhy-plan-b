@@ -12,7 +12,7 @@ export const FounderSection: React.FC = () => {
               <div className="relative rounded-[18px] overflow-hidden bg-[#F7F5EF] border border-[#E6E3DA] aspect-[3/4] max-w-[400px] mx-auto">
                 <img
                   src={FOUNDER_PROFILE.image}
-                  alt={`${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.moniker}), ${FOUNDER_PROFILE.role}`}
+                  alt={`${FOUNDER_PROFILE.name}, ${FOUNDER_PROFILE.role}`}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"
                 />
@@ -20,7 +20,6 @@ export const FounderSection: React.FC = () => {
               <div className="mt-4 text-center lg:text-left">
                 <p className="font-display font-bold text-[18px] text-[#111111]">
                   {FOUNDER_PROFILE.name}{' '}
-                  <span className="font-normal text-[#555555]">({FOUNDER_PROFILE.moniker})</span>
                 </p>
                 <p className="text-[13px] text-[#555555]">
                   {FOUNDER_PROFILE.role} · {FOUNDER_PROFILE.credentials.join(' · ')}
@@ -31,7 +30,7 @@ export const FounderSection: React.FC = () => {
             {/* Founder's Perspective Editorial Column */}
             <div className="lg:col-span-7 space-y-5">
               <p className="text-[13px] font-semibold text-[#555555]">
-                Founder’s Perspective
+                About CSE Plan B
               </p>
               <h2 className="font-display font-extrabold text-[clamp(1.65rem,2.7vw,2.35rem)] leading-[1.18] tracking-tight text-[#111111] [text-wrap:balance]">
                 {FOUNDER_PROFILE.headline}

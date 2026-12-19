@@ -8,6 +8,7 @@ import communityGroupImg from '@/src/assets/planb/community-group.webp';
 import teamGraduationImg from '@/src/assets/planb/team-graduation.webp';
 import iimBangaloreImg from '@/src/assets/planb/iim-bangalore.webp';
 import footerSkylineSvg from '@/src/assets/planb/footer-skyline.svg';
+import rashtrapatiBhavanBannerImg from '@/src/assets/planb/rashtrapati-bhavan-banner.jpg';
 
 import adda247Logo from '@/src/assets/planb/partners/adda247.svg';
 import cashfreeLogo from '@/src/assets/planb/partners/cashfree.svg';
@@ -43,6 +44,7 @@ export const ASSETS = {
   teamGraduationImg,
   iimBangaloreImg,
   footerSkylineSvg,
+  rashtrapatiBhavanBannerImg,
 };
 
 export interface CurriculumModule {
@@ -116,10 +118,10 @@ export interface FaqItem {
 }
 
 export const HERO_HIGHLIGHTS = [
-  { value: '8 Weeks', label: 'Live Public Policy Fellowship' },
-  { value: '7 Modules', label: 'Policy, Economics, Law & AI' },
-  { value: '13+ Partners', label: 'Hiring & Ecosystem Network' },
-  { value: 'Placement Track', label: 'Guaranteed Placement Opportunities' },
+  { value: '50,000+', label: 'Members in Plan B Community' },
+  { value: '2,000+', label: 'Aspirants Trained & Mentored' },
+  { value: '300+', label: 'Aspirants Placed Through Plan B' },
+  { value: '50+', label: 'Hiring & Ecosystem Partners' },
 ];
 
 export const FELLOWSHIP_DELIVERABLES = [
@@ -407,9 +409,8 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const FOUNDER_PROFILE = {
   name: 'Himanshu Poswal',
-  moniker: 'Himanshu Sir',
-  role: 'Founder, CSEWhy & Plan B',
-  image: '/assets/aistudio/WhatsApp_Image_2026-12-16_at_3.29.13_PM_82eb8a15.jpeg',
+  role: 'Founder, CSE Plan B',
+  image: '/assets/aistudio/himanshu sir.png',
   credentials: ['Ex-UPSC Aspirant', 'Incubated at IIM Bangalore', 'Backed by Google for Startups'],
   headline: 'Built by someone who has lived the uncertainty of the preparation room.',
   paragraphs: [

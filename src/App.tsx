@@ -6,6 +6,7 @@ import { HiringPartnersSection } from '@/src/components/HiringPartnersSection';
 import { PlanBMindsetBand, WhyPlanBSection } from '@/src/components/WhyPlanBSection';
 import { HowItWorksSection } from '@/src/components/HowItWorksSection';
 import { FounderSection } from '@/src/components/FounderSection';
+import { PotentialBannerSection } from '@/src/components/PotentialBannerSection';
 import { StoriesSection } from '@/src/components/StoriesSection';
 import { CommunitySection } from '@/src/components/CommunitySection';
 import { ResourcesSection } from '@/src/components/ResourcesSection';
@@ -84,6 +85,9 @@ export default function App() {
 
         {/* 2. Founder's Perspective (shifted directly below Hero) */}
         <FounderSection />
+
+        {/* 2b. Full-Bleed Scroll Quote Banner */}
+        <PotentialBannerSection />
 
         {/* 3. Plan B Programmes (Public Policy Fellowship tagged Flagship alongside other programmes) */}
         <FellowshipSection
