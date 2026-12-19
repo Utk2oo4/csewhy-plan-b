@@ -9,6 +9,7 @@ import teamGraduationImg from '@/src/assets/planb/team-graduation.webp';
 import iimBangaloreImg from '@/src/assets/planb/iim-bangalore.webp';
 import footerSkylineSvg from '@/src/assets/planb/footer-skyline.svg';
 import rashtrapatiBhavanBannerImg from '@/src/assets/planb/rashtrapati-bhavan-banner.jpg';
+import csePlanBLogo from '@/src/assets/planb/cse-planb-logo.png';
 
 import adda247Logo from '@/src/assets/planb/partners/adda247.svg';
 import cashfreeLogo from '@/src/assets/planb/partners/cashfree.svg';
@@ -45,6 +46,7 @@ export const ASSETS = {
   iimBangaloreImg,
   footerSkylineSvg,
   rashtrapatiBhavanBannerImg,
+  csePlanBLogo,
 };
 
 export interface CurriculumModule {

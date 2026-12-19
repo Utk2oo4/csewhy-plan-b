@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { ASSETS } from '@/src/data/planbData';
 
 interface NavbarProps {
   onOpenApply: () => void;
@@ -21,12 +22,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
         {/* Zone 1: Brand Mark */}
         <a
           href="#hero"
-          className="flex items-center gap-2 font-display font-extrabold text-[20px] tracking-tight text-[#111111] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
+          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] rounded-md"
         >
-          <span>CSEWhy</span>
-          <span className="bg-[#FFD52F] text-[#111111] px-2 py-0.5 rounded-md text-[17px] font-extrabold leading-tight">
-            Plan B
-          </span>
+          <img
+            src={ASSETS.csePlanBLogo}
+            alt="CSE PlanB — Upskill, Learn, Earn"
+            className="h-10 sm:h-11 w-auto object-contain mix-blend-multiply"
+          />
         </a>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ASSETS, HERO_HIGHLIGHTS } from '@/src/data/planbData';
 
 interface HeroSectionProps {
@@ -42,7 +43,17 @@ const SHOWCASE_SLIDES = [
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBrochure, onOpenApply }) => {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const current = SHOWCASE_SLIDES[activeSlide];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev === SHOWCASE_SLIDES.length - 1 ? 0 : prev + 1));
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, [isPaused, activeSlide]);
 
   const handlePrev = () => {
     setActiveSlide((prev) => (prev === 0 ? SHOWCASE_SLIDES.length - 1 : prev - 1));
@@ -67,10 +78,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBrochure, onOpen
             </p>
 
             <h1 className="font-display font-extrabold text-[clamp(2.25rem,4.1vw,3.65rem)] leading-[1.08] tracking-[-0.03em] text-[#111111] [text-wrap:balance]">
-              India’s 1st online school for{' '}
+              India’s 1st{' '}
               <span className="inline-block bg-[#FFD52F] text-[#111111] px-2.5 py-0.5 rounded-[10px]">
-                aspirants
-              </span>
+                online school
+              </span>{' '}
+              for aspirants
             </h1>
 
             <p className="text-[16px] sm:text-[17px] leading-[1.68] text-[#444444] max-w-[560px]">
@@ -116,14 +128,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBrochure, onOpen
 
           {/* Right Interactive Showcase Carousel (CSEWhy.com signature Hero Stage) */}
           <div className="lg:col-span-6">
-            <div className="relative bg-white rounded-[20px] border border-[#E6E3DA] p-4 sm:p-5 shadow-sm">
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocusCapture={() => setIsPaused(true)}
+              onBlurCapture={() => setIsPaused(false)}
+              className="relative bg-white rounded-[20px] border border-[#E6E3DA] p-4 sm:p-5 shadow-sm"
+            >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#F7F5EF]">
-                <img
-                  src={current.image}
-                  alt={current.alt}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full ${current.objectFit} transition-opacity duration-300`}
-                />
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.img
+                    key={current.id}
+                    src={current.image}
+                    alt={current.alt}
+                    referrerPolicy="no-referrer"
+                    initial={prefersReducedMotion ? false : { opacity: 0.4, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0.4, x: -24 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                    className={`w-full h-full ${current.objectFit}`}
+                  />
+                </AnimatePresence>
               </div>
 
               <div className="mt-4 flex items-start justify-between gap-4">

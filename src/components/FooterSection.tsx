@@ -64,12 +64,13 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
             <div className="lg:col-span-4 space-y-4">
               <a
                 href="#hero"
-                className="inline-flex items-center gap-2 font-display font-extrabold text-[22px] text-white"
+                className="inline-flex items-center bg-white px-3.5 py-2 rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD52F]"
               >
-                <span>CSEWhy</span>
-                <span className="bg-[#FFD52F] text-[#111111] px-2 py-0.5 rounded-md text-[17px] font-extrabold">
-                  Plan B
-                </span>
+                <img
+                  src={ASSETS.csePlanBLogo}
+                  alt="CSE PlanB — Upskill, Learn, Earn"
+                  className="h-10 w-auto object-contain"
+                />
               </a>
               <p className="text-[14px] leading-[1.7] text-[#B8B4A8] max-w-[320px]">
                 Building practical career skills, policy research portfolios, and verified professional pathways for Civil Services aspirants.
